@@ -257,7 +257,9 @@ reads "yes" everywhere and the fork stops being a standalone requirement.
 Option B replaces Option A when upstream will not take the work. Trigger:
 **a patch area's offer sits unreviewed for 90 days, or upstream explicitly
 declines it**. The clock starts when the area's first offer is opened on the
-1.0-based line; no offer is open, so no clock is running. Then that area stops
+1.0-based line; no offer is open, so no clock is running — but the
+[pre-offer stall condition](#pre-offer-stall-condition) below runs its own
+clock before the first offer, and that one is running. Then that area stops
 being a "carry waiting on upstream" and becomes a permanent fork feature, and
 the fork hardening already built (own CI, scanning, runbooks — the bucket-A
 layer) is the support model for it.
