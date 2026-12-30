@@ -995,7 +995,7 @@ export class CompanionAdapter implements PlatformAdapter {
             // The caller already got queued:true, so nobody can be answered; log and count it.
             this.opts.log.warn("companion: a queued line failed after it was handed over", {
               meeting_id: meeting.id,
-              error: err instanceof Error ? err.message : String(err),
+              error: String(err),
             });
             this.opts.metrics?.sayDeliveryFailed("playback_error");
           }
